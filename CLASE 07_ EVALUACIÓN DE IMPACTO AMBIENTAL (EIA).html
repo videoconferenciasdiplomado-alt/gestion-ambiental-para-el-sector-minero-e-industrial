@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+      /* Estilos de balanceo de texto */
+      .header-content-box,
+      .header-compact-title,
+      .footer,
+      .section-title,
+      .subsection-title {
+        text-wrap: balance;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+            <h1>
+              <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+              <strong id="tituloDiplomado" style="display: block"></strong>
+            </h1>
+            <p id="tituloPrincipal"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción y reflexión profesional</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Rol multifuncional del profesional ambiental</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Necesidad de dominar temas diversos más allá de la carrera: Ejemplo: ingeniero agrónomo desempeñándose en gestión social y tareas operativas. Asunción de responsabilidades administrativas, comunicación y trabajo en campo.</div>
+                  <div class="content-text">Adaptabilidad en empresas de distintos tamaños: En empresas grandes puede haber equipos; en pequeñas uno asume múltiples funciones. Importancia de empaparse de temas variados para responder a encargos diversos.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=396" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:06:36)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Riesgos y control de actividades tercerizadas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Transporte y manejo de insumos por terceras partes como riesgo central: Falta de control directo sobre contratistas y transportistas aumenta responsabilidad de la empresa. Ejemplo: derrame de mercurio durante transporte.</div>
+                  <div class="content-text">Herramientas de control y seguimiento: Hojas de control de insumos (HDMS) y procedimientos por actividad: transporte, almacenamiento, manejo y disposición final. Capacitación continua del personal y coordinación con contratistas para estandarizar prácticas.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=501" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:08:21)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Sistemas de gestión, certificaciones y papeleo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Documentación, registros y personal dedicado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">ISO y exigencia de registro de evidencias genera mucho papeleo: Alta rotación de personal complica conservación de registros históricos. Recomendación: contar con al menos una persona encargada de gestionar documentación.</div>
+                  <div class="content-text">Formación interna y capacitación de auditores: Cursos formativos pueden crear gestores de calidad dentro de la empresa. Ejemplo: programas de 30 trabajadores con voluntarios de distintas áreas.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=696" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:11:36)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Relevancia de certificaciones ISO para mercado y metas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las certificaciones facilitan acceso a clientes de mayor exigencia: Empresas pequeñas deben evaluar si buscan certificaciones según sus metas comerciales. Diferenciación en el mercado al alinearse con estándares de clientes mayores.</div>
+                  <div class="content-text">Aplicación parcial de normas ISO sin certificación formal: Incorporar consideraciones de ISO 14000 en el plan ambiental para mejorar imagen y prácticas sin certificarse. Plan de manejo ambiental alineado con principios ISO para mantener viabilidad ambiental.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=819" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:13:39)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Procedimientos, EIA y supervisión ambiental</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Creación y adaptación de procedimientos locales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Si no existen procedimientos, diseñarlos basados en la experiencia local: Procedimientos sencillos de 5–10 páginas que sean aplicables al contexto. Incluir manejo de conflictos, coordinación con autoridades y acciones concretas (ej.: protección de equipos, resguardo policial).</div>
+                  <div class="content-text">Uso de normas extranjeras como referencia pero adaptar a la realidad local: Diferencias entre minería mediana y grande, y entre tipos de minería (oro vs cobre).</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=900" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:15:00)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Evaluación de Impacto Ambiental y enfoque de supervisión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En fiscalizaciones, foco frecuente en calidad del agua y efluentes: Impacto directo en plantas, animales y personas; posibles multas elevadas si hay incumplimiento.</div>
+                  <div class="content-text">Plazos y realidad administrativa para aprobación de EIA: Plazos teóricos: semidetallado ~90 días, detallado ~120 días (días hábiles). Práctica: puede extenderse a 6 meses, 1–2 años por cambios de funcionarios y calidad del expediente.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=1138" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:18:58)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Estructura y contenidos del Estudio de Impacto Ambiental (EIA)</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Objetivos y componentes del EIA</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Objetivos principales del EIA: Identificar, valorar y proponer medidas para mitigar impactos. Proponer alternativas y entregar resultados a tomadores de decisión y público.</div>
+                  <div class="content-text">Componentes típicos de un EIA: Resumen ejecutivo, marco legal, descripción del proyecto, área de influencia, participación ciudadana, predicción y evaluación de impactos, plan de manejo ambiental, anexos.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=1302" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:21:42)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Metodología de evaluación y criterios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Parámetros para valorar impactos: Carácter (positivo/negativo/neutro), magnitud, reversibilidad, duración, extensión, riesgo de ocurrencia y oportunidad de recuperación.</div>
+                  <div class="content-text">Uso de indicadores de impacto: Ejemplos: porcentaje de superficie alterada, riesgo de contaminación de aguas subterráneas, calidad paisajística, porcentaje neto de empleo generado. Importancia de cuantificar y reportar en distintas etapas (construcción, producción, cierre, post-cierre).</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=2616" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:43:36)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Cálculo de importancia, extensión y temporalidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Intensidad: grado de pérdida del factor ambiental (total, alta, media, baja)</div>
+                  <div class="content-text">Extensión: puntual, parcial o general según área afectada</div>
+                  <div class="content-text">Momento de aparición y persistencia: inmediato, mediano o largo plazo para determinar seguimiento y medidas</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=4438" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:13:58)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Ejemplo práctico: EIA de Mina Esperanza</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Contenido y alcance del estudio real</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Estudio extenso (~3.000 páginas) que cubre fases de producción a cierre: Objetivo del proyecto: incrementar capacidad productiva y cumplir plan de reservas.</div>
+                  <div class="content-text">Inspecciones y mediciones incluidas: Monitoreo de calidad del aire, ruido (decibeles), aguas y suelos; medición de sonido día y noche.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=1615" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:26:55)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Impactos identificados y medidas de control</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Factores más afectados: confort sonoro y contaminación por material particulado: Ruido registrado cerca de estándares (ej.: 77.9 dB con umbral de 80 dB). Generación de polvo por maquinaria en zonas áridas.</div>
+                  <div class="content-text">Medidas de mitigación y control: Riego de caminos para controlar polvo, uso de aguas tratadas cuando es posible. Plan de manejo ambiental para prevenir, controlar y mitigar impactos con medidas específicas para cada riesgo.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=3279" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:54:39)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Consideración de impactos no mitigables y compensaciones económicas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Situaciones donde la mitigación no aplica (cultivos irreversiblemente afectados) y corresponde compensación económica por pérdida de producción futura</div>
+                  <div class="content-text">Negociación de compensaciones que cubran campañas futuras según la vida productiva del cultivo</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=3602" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:00:02)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Participación ciudadana, patrimonio y monitoreo participativo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Inclusión de la comunidad en monitoreos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Monitoreos participativos con representantes comunitarios, técnicos municipales y personal de la empresa: Selección de líderes creíbles (médico, profesor, técnico municipal) para validar resultados. Importancia de la difusión y evidencia documental (firmas, actas).</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=2074" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:34:34)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Patrimonio cultural y arqueología</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Gestión de hallazgos arqueológicos: Tramitación de CIRA y presencia de arqueólogos en calicatas obligatoria según la ley.</div>
+                  <div class="content-text">Procedimiento ante hallazgos: documentación, coordinación con Ministerio de Cultura y planes de manejo arqueológico supervisados</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=2361" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:39:21)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Estrategias prácticas para difusión y talleres</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Difusión puerta a puerta y contratación de personal local para entrega y explicación de materiales: Uso de boletines breves en zonas rurales para explicar modificatorias y componentes del proyecto. Contratación de líderes locales y facilitadores con llegada a población adulta y vulnerable.</div>
+                  <div class="content-text">Organización de talleres informativos y gestión de imprevistos: Pruebas de transmisión radial, manejo de imprevistos con suplentes locales y registro de preguntas para especialistas. Inclusión de actores clave en talleres: SENACE, Ministerio, consultora, comunidad y mineros artesanales.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=6070" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:41:10)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.4</span>
+                  <span class="subsection-title">Mecanismos de participación y adaptaciones en pandemia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Canales: radio, folletos, oficinas locales, buzones físicos, reuniones informativas y plataformas virtuales</div>
+                  <div class="content-text">Métodos seguros durante pandemia: boletas escritas y buzones para recibir preguntas</div>
+                  <div class="content-text">Talleres virtuales como alternativa para recopilar consultas y demostrar aceptación sin votación presencial: Registro cuantitativo de consultas (ej.: cientos de preguntas) y evaluación de conformidad a través de respuestas trabajadas por el equipo. Importancia de corroborar información con autoridades locales para verificar clima social favorable al proyecto.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=6482" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:48:02)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Indicadores, importancia del impacto y plan de manejo ambiental</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Clasificación de la importancia del impacto</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Valores considerados para la importancia del impacto: Positivo, compatible, moderado, severo o crítico.</div>
+                  <div class="content-text">Necesidad de caracterizar impactos y calcular índice de incidencia: Evaluación por componente ambiental y social para jerarquizar medidas.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=3271" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:54:31)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Plan de Manejo Ambiental y jerarquía de acciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Objetivo del plan de manejo: Proponer medidas para prevenir, controlar y mitigar impactos ambientales y sociales.</div>
+                  <div class="content-text">Definición operativa de acciones: Prevenir: medidas anteriores al evento. Controlar: acciones aplicadas para detener la continuidad del evento. Mitigar: reducir la severidad de daños ya causados, buscando que no sean significativos.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=3431" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:57:11)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Balance entre prevención y compensación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Priorizar medidas de prevención y control; cuando el daño es irreversible aplicar compensaciones económicas: Negociar compensaciones que cubran pérdidas presentes y futuras según la vida productiva del activo afectado.</div>
+                  <div class="content-text">Enfoque integral en el EIA y plan de manejo: Integrar análisis de sinergias, criterios de importancia, programas operativos y mecanismos de participación para asegurar viabilidad ambiental y social del proyecto.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=3611" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:00:11)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.4</span>
+                  <span class="subsection-title">Programas típicos incluidos en el plan</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Salud local, control de ruido, manejo de residuos sólidos y líquidos, higiene y seguridad ocupacional</div>
+                  <div class="content-text">Manejo de aguas pluviales, conservación de reservas de agua, vigilancia ambiental, rescate de flora y fauna, capacitación y señalización</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=5425" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:30:25)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.5</span>
+                  <span class="subsection-title">Medidas operativas en construcción y cierre</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Control de alineación y alturas de plataformas, manejo de voladuras, gestión del material fértil para uso en cierre y conservación de coberturas</div>
+                  <div class="content-text">Requerimiento de equipos y combustibles más limpios, límites de antigüedad de transporte y riego frecuente de vías en zonas áridas</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=5524" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:32:04)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Factores afectados, sinergias y dinámica socioeconómica</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Identificación de subsistemas y factores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">División en subsistemas: físico-natural y socioeconómico</div>
+                  <div class="content-text">Físico-natural: agua, aire, suelo, vegetación, fauna y paisaje</div>
+                  <div class="content-text">Socioeconómico: población, dinámica poblacional, salud, economía y renta municipal</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=4323" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:12:03)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Evaluación de sinergias y efectos combinados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Combinación de factores (p. ej. derrame de combustible + minería ilegal) puede generar impactos sinérgicos en calidad del agua y salud de poblaciones</div>
+                  <div class="content-text">Necesidad de evaluar todas las combinaciones posibles de elementos utilizados en la unidad minera</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=3873" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:04:33)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Empleo, migración y efectos sociales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Dinámica poblacional: inmigración y emigración por la presencia del proyecto</div>
+                  <div class="content-text">Incremento de demanda de empleo y variación según etapa: mayor empleo local en construcción, más personal especializado en producción</div>
+                  <div class="content-text">Consecuencias en servicios locales: salud, educación y complejidad social por llegada de trabajadores externos</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=4170" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:09:30)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Gestión de cierre, postcierre y seguimiento a largo plazo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Planificación del cierre y obligaciones postcierre</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Objetivo del cierre: asegurar estabilidad física, química e hidrológica de las instalaciones a largo plazo: Reducción progresiva de personal y continuidad de controles ambientales tras el cese de actividades. Seguimiento de aire y agua durante décadas según compromisos de posclausura.</div>
+                  <div class="content-text">Uso de materiales y reservas para cierre: Conservación de terreno fértil y material orgánico para restauración en etapa de cierre. Programas de revegetación, estabilización y monitoreo posteriores.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=4732" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:18:52)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Monitoreo, justificación de variaciones y responsabilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Evaluaciones periódicas del estado ambiental y detección de causas de variaciones</div>
+                  <div class="content-text">Determinar si excedencias de ruido u otros parámetros son debidas a la unidad o a terceros</div>
+                  <div class="content-text">Registro y explicación documental para control regulatorio</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=5765" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:36:05)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Participación ciudadana: aceptación y medición</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Mecanismos y exigencias legales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Participación ciudadana obligatoria y adaptada a contextos locales: Herramientas: reuniones, talleres, radio, boletines, oficina permanente, entrevistas y monitoreo ambiental. Adecuación normativa: considerar decretos y legislaciones que afectan mecanismos y tiempos (ej.: Decreto Legislativo 1500).</div>
+                  <div class="content-text">Determinación de aceptación comunitaria: Métodos de registro de opiniones y preguntas en talleres, buzones y encuestas. Necesidad de procesos claros para cuantificar la aceptación o rechazo según requisitos regulatorios y criterios planteados por consultoras y autoridades. Ejemplo de taller: recopilación y respuesta a numerosas consultas (decenas o centenas) como evidencia de participación y nivel de conformidad, sin necesidad de votación formal.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=6407" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:46:47)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Buenas prácticas y lecciones aprendidas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Contratar facilitadores locales y líderes para mejorar cobertura y confianza</div>
+                  <div class="content-text">Evitar dependencia de un solo medio; prever suplentes y estrategias ante conflictos (p. ej. emisoras con posiciones contrarias)</div>
+                  <div class="content-text">Registrar y dar acceso a especialistas en talleres para responder consultas técnicas en vivo</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=6714" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:51:54)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Instrumentos complementarios y enfoque climático</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Programas y planes obligatorios o recomendados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Programa de Adecuación y Manejo Ambiental (PAMA): Contiene acciones, inversiones y políticas para reducir sustancias peligrosas, emisiones y vertimientos. Incluye reciclaje, reutilización y medidas para cumplir patrones ambientales de la autoridad competente.</div>
+                  <div class="content-text">Declaración de Impacto Ambiental (DIA) y PMA: DIA como instrumento ágil para pequeños productores y mineros artesanales con trámites breves en la práctica. PMA establece actividades ambientales que el proponente debe ejecutar tras la aprobación de la DIA.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=7355" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:02:35)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Planificación de la gestión del cambio climático (PIGCC)</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Instrumentos PIGCC para identificar, evaluar y priorizar medidas de adaptación y mitigación: Enfoque territorial y sectorial: aplicable a municipios, provincias o sectores económicos (agricultura, salud, minería). Uso creciente en países vecinos; su implementación requiere adecuación local y coordinación institucional.</div>
+                  <div class="content-text">Relevancia para proyectos mineros: Considerar variabilidad climática en evaluación de riesgos (precipitaciones extremas, sequías, avenidas) y en diseño de medidas de gestión del riesgo. Integración de medidas de adaptación en planes de manejo y en decisiones de cierre y revegetación.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=7550" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:05:50)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Desarrollo sostenible y cierre del curso</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Visiones y pilares del desarrollo sostenible</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Definición y pilares: ambiental, económico y social: Satisfacer necesidades presentes sin comprometer a generaciones futuras.</div>
+                  <div class="content-text">Acciones por pilar: Ambiental: uso responsable de recursos, reducir-reutilizar-reciclar, energías renovables, conservación de biodiversidad y reducción de huella de carbono. Social: promover equidad, inclusión, formación, salud y respeto a culturas locales. Económico: economía circular, apoyo a empresas responsables, innovación y planificación a largo plazo para reducir presión sobre recursos.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=7932" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:12:12)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Reflexión final y cierre motivacional</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Valoración del esfuerzo formativo y llamado a aplicar conocimientos desde ámbitos públicos y privados: Importancia de la formación continua para beneficio profesional y familiar.</div>
+                  <div class="content-text">Cierre del curso y redes de contacto: Disponibilidad de docentes en plataformas profesionales y canales de comunicación para consultas posteriores. Registro de actividades finales del curso: entrega de tareas, foto grupal y agradecimientos como cierre institucional.</div>
+                  <a href="https://www.youtube.com/watch?v=Ub4zA-ZKrsU&start=8290" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:18:10)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+        <span style="display: block; font-weight: bold">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+        <span style="display: block; font-style: italic">Material exclusivo para estudiantes de EDUMIN</span>
+        <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block">https://www.edumin.pe/</a>
+      </p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN AMBIENTAL PARA EL SECTOR MINERO E INDUSTRIAL".toUpperCase();
+      const TITULO_CLASE = "CLASE 07: EVALUACIÓN DE IMPACTO AMBIENTAL (EIA)".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

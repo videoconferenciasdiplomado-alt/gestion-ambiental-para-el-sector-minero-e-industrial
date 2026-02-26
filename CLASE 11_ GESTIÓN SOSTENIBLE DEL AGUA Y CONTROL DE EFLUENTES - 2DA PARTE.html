@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+      /* Estilos de balanceo de texto */
+      .header-content-box,
+      .header-compact-title,
+      .footer,
+      .section-title,
+      .subsection-title {
+        text-wrap: balance;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+            <h1>
+              <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+              <strong id="tituloDiplomado" style="display: block"></strong>
+            </h1>
+            <p id="tituloPrincipal"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción y objetivos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación del tema</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Continuación de la clase anterior centrada en agua y efluentes: Repaso de balance hídrico y uso eficiente del agua. Enfoque actual: normativa del agua en Perú, métodos de tratamiento industriales y prácticas.</div>
+                  <div class="content-text">Objetivos concretos anunciados: Revisar parámetros de calidad de agua y normativa. Mostrar tecnologías de tratamiento de aguas residuales con énfasis en minería. Revisar políticas de vertimiento responsable.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=253" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:04:13)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Conclusiones y disponibilidad de material</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Resumen final de la exposición: Algunos ejemplos son teóricos y otros basados en experiencias de mina para ilustrar decisiones operativas.</div>
+                  <div class="content-text">Entrega de material y soporte: Administración ya dispone del material completo y del Excel; láminas adicionales disponibles para los estudiantes.</div>
+                  <div class="content-text">Comunicación post-clase: Indicaciones sobre asistencia, pregriperios y contactos para dudas sobre diplomados y sesiones futuras.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=7451" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:04:11)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Eficiencia hídrica y balances en minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Concepto de eficiencia hídrica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Reutilizar y recircular agua para reducir extracción de agua azul: Agua azul: agua consumida de acuíferos o superficiales. Restricciones técnicas impiden recircular al 100%.</div>
+                  <div class="content-text">Técnicas para reducir consumo: Secado, filtros prensa, separación sólidos-líquidos como sedimentación. Recuperación de la fase líquida para tratamiento posterior. Recirculación reduce la huella hídrica azul: más recirculación, menor huella.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=459" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:07:39)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Balance hídrico y depósito de relaves</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Importancia del estudio hidrogeológico para el balance del relave: Predicción de infiltraciones y capacidad filtrante de la base de la presa. Inclusión de pérdidas por infiltración y almacenamiento en poros en el balance.</div>
+                  <div class="content-text">Monitoreo y detección: Uso de piezómetros para detectar flujo y mineralización aguas abajo. Interpretación de cortes y perfiles para identificar vías de infiltración.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=504" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:08:24)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Implicaciones regulatorias y fiscales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Auditoría, fiscalización y responsabilidad: Auditorías externas (OEFA/EFA) e internas para determinar situación y decisiones. OEFA sanciona por daño potencial, especialmente si hay contaminación aguas abajo.</div>
+                  <div class="content-text">Recomendación práctica: Conocer previamente la hidrogeología y puntos de muestreo. Comparar mediciones con estándares vigentes en la fecha del estudio (p.ej. ECA 2008 vs ECA 2017).</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=684" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:11:24)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Marco normativo: Ley de Recursos Hídricos y roles institucionales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Ley 29.338 y funciones de la Autoridad Nacional del Agua (ANA)</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ley de recursos hídricos (publicada 31-mar-2009) y objetivos: Gestión de calidad y vigilancia de recursos hídricos continentales y marino‑costeros.</div>
+                  <div class="content-text">ANA como ente rector del Sistema Nacional de Gestión de Recursos Hídricos: Controla vertimientos de aguas residuales tratadas y autoriza vertimientos.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=1065" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:17:45)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Relación ANA – OEFA y sistema de gestión ambiental</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Competencias compartidas y complementarias: ANA: estándares de calidad en cuerpos receptores (ECA) y autorización de vertimientos. OEFA: supervisión y fiscalización en puntos de emisión; transmite mediciones en cuerpos receptores a ANA.</div>
+                  <div class="content-text">Instrumentos de gestión aplicables: LMP (límites máximos permisibles) en punto de emisión. ECA (estándares de calidad ambiental) en cuerpos receptores.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=1237" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:20:37)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Control, fiscalización y sanciones</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Procedimiento y responsabilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Prohibición de vertimiento sin autorización y obligación de medición: Administrado debe instalar caudalímetro y mantener registros verificables. Evidencias recomendadas: fotos georreferenciadas del medidor y registros periódicos.</div>
+                  <div class="content-text">Constatación objetiva y procedimiento sancionador: La constatación es objetiva: se sanciona la acción independientemente de la intención. Necesidad de identificar al administrado y demostrar ausencia de autorización para sancionar.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=1861" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:31:01)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Tipos de infracciones y consecuencias</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Clasificación de infracciones: Leves, graves y muy graves; vertimiento sin autorización suele ser grave o muy grave. Contaminación con autorización pero excediendo LMP también puede ser sancionable.</div>
+                  <div class="content-text">Consecuencias relevantes: Multas, medidas correctivas y posible denegatoria o extinción del derecho de uso de agua. Responsabilidad penal por dolo en casos de contaminación intencional con criterios cuantitativos.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=2412" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:40:12)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Gestión operativa y buenas prácticas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Requisitos operativos para administrados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Medición y registro de vertimientos: Uso de flujómetros/caudalímetros y formatos de reporte ante fiscalización.</div>
+                  <div class="content-text">Evidencias y trazabilidad: Fotografías georreferenciadas con fecha/hora para respaldar mediciones y cumplimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=2295" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:38:15)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Sistemas de gestión y prevención</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Recomendación de implementar un sistema de gestión ambiental (p.ej. ISO 14001): Ciclo PDCA: planificar, hacer, verificar, actuar para mantener permisos y actualizar documentos.</div>
+                  <div class="content-text">Riesgos operacionales: Perder autorización de uso de agua puede detener producción; importancia de mantener permisos vigentes. Participación activa del ingeniero ambiental en procesos productivos para retroalimentar y evitar acercarse a límites.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=2669" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:44:29)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">LMP, ECA y clasificación normativa</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Definición y diferencias</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">LMP: límites aplicables en punto de emisión, cumplimiento exigible y sancionable: Emisión medida en el emisor; responsabilidad directa.</div>
+                  <div class="content-text">ECA: estándares aplicables en cuerpo receptor, orientados a protección según uso del agua: Miden concentración de contaminantes en receptor.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=3040" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:50:40)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Principales instrumentos normativos y decretos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Decretos y normas relevantes mencionadas: DS 004-2017 (ECA agua) para categorías de uso del cuerpo receptor. DS 010-2018 LMP para establecimientos pesqueros. DS 010-2010 LMP efluentes minero-metalúrgicos. DS 003-2010 plantas de tratamiento de aguas residuales municipales. DS 037-2008 para hidrocarburos. DS 003-2002 LMP para cemento, cerveza, curtiembre y papel. Resolución para actividad eléctrica (valores referenciales).</div>
+                  <div class="content-text">Observación práctica: Algunas normas sectoriales pueden presentar limitaciones o vacíos técnicos en la práctica. Las normas varían y deben consultarse en línea; cada profesional debe mantener una biblioteca normativa actualizada.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=3227" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:53:47)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Modelo conceptual de vertimiento y tratamiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Esquemas de manejo de efluentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Modelos básicos: Emisor → operación unitaria (p.ej. sedimentación) → poza de almacenamiento → vertimiento autorizado. Emisor → operación unitaria pequeña → almacenamiento temporal → tratamiento adicional → vertimiento.</div>
+                  <div class="content-text">Objetivo de operaciones unitarias: Reducir sólidos en suspensión y otros parámetros hasta cumplir LMP específicos del sector. Diseño modular según tipo de efluente y magnitud del flujo minero.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=3444" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:57:24)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Operaciones unitarias y su función</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplos de operaciones unitarias citadas: Sedimentación para aclarado y reducción de sólidos hasta metas (p.ej. <50 ppm en cualquier momento, promedio 25 ppm). Procesos de detoxificación (oxidación de cianuro a cianato), neutralización con cal, floculación, filtrado, absorción con carbón activado, osmosis inversa.</div>
+                  <div class="content-text">Combinación de procesos según industria: Selección modular adaptada a características de cada industria y efluente. Operaciones pueden ser físicas, químicas, biológicas o combinadas para lograr efluentes bajo LMP.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=3520" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:58:40)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Tratamientos específicos y operaciones unitarias</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Neutralización y tratamiento de aguas ácidas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Neutralización activa con cal: Mezcla cal (óxido de calcio hidratado) con agua ácida en tanques con agitación para subir pH y precipitar metales como hidróxidos. Ejemplo de balance: 108 m3/h de aguas ácidas + 8 m3/h de lechada de cal → 116 m3/h hacia poza de sedimentación.</div>
+                  <div class="content-text">Tratamiento pasivo con wetland (humedal): Wetland con plantas rizomatosas que absorben y depuran trazas minerales; actúa como refinamiento biológico final. Combinación de neutralización activa y wetland permite obtener efluentes aptos para vertimiento y genera lodos que requieren disposición.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=4057" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:07:37)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Sedimentación, floculación y manejo de lodos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Sedimentación y desarenación: Captación de sólidos gruesos en desarenadores y sedimentadores; uso de gravedad para clarificar el rebose. Sedimentadores técnicos más eficientes que pozas; pozas usadas en minas en cierre por menores costos.</div>
+                  <div class="content-text">Floculación y reactivos: Uso de floculantes (sulfato de aluminio, carbonato de magnesio u otros) para formar flóculos y acelerar sedimentación. Preparación de lechada de cal + floculante añadida a la poza mejora precipitación y reduce sólidos en el rebose.</div>
+                  <div class="content-text">Gestión de lodos: Lodos metálicos retirados en camiones y, por limitaciones prácticas, a veces dispuestos en tajos o pads de lixiviación; solución usualmente adoptada en minas remotas o en cierre. Riesgos de redilución por nieve/lluvia y necesidad de coordinar disposición con plan de cierre.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=4142" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:09:02)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Detoxificación del cianuro y oxidación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Principio de detoxificación: Oxidación química del cianuro a cianato usando oxidantes: cloración, peróxido de hidrógeno, mezcla SO2/aire, ozono, ácido peroxosulfúrico, etc. Cianuro libre, cianuro acido-dissociable (cianuro "guat") y cianuros complejos requieren tratamientos distintos; peróxido es selectivo para cianuro guat.</div>
+                  <div class="content-text">Riesgos y subproductos: Equilibrio pH-cianuro: a pH bajo se genera gas cianhídrico (HCN) muy tóxico; por ello control de pH crítico durante tratamiento. Oxidación puede generar cianato que es menos tóxico; posibles subproductos como amoníaco o cobre residual si se usan catalizadores.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=5184" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:26:24)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.4</span>
+                  <span class="subsection-title">Absorción con carbón activado y ósmosis inversa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Carbón activado: Columnas de carbón activado absorben metales traza, compuestos orgánicos persistentes y otros contaminantes; requieren retrolavado o reemplazo periódico.</div>
+                  <div class="content-text">Ósmosis inversa: Filtración con membranas semipermeables para separar permeado (agua tratada) y rechazo (concentrado). Aplicaciones en operaciones con agua en exceso (ej. Yanacocha) para producir permeado apto para vertimiento o reutilización; alta eficiencia pero costo y manejo de rechazo importantes. Permeado suele tratarse adicionalmente (p. ej. cloración) antes de vertimiento o almacenamiento en poza de amortiguación.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=5520" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:32:00)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Casos prácticos y ejemplos ilustrativos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Estudios y sanciones reales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Caso de presa de relaves (Volca/Nexa/Cerro de Pasco referido): Estudios hidrogeológicos mostraron infiltración y flujos que afectaron piezómetros aguas abajo. OEFA sancionó por daño potencial según mediciones en piezómetros.</div>
+                  <div class="content-text">Importancia de comparar con ECA vigentes: Estudios realizados antes de ECA 2017 deben mantenerse comparados con la normativa vigente en la fecha del estudio.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=529" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:08:49)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Herramientas de monitoreo y evidencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Monitoreo recomendado: Puntos de muestreo sistemáticos y comparación entre mediciones empresariales y de la autoridad fiscalizadora.</div>
+                  <div class="content-text">Uso de tecnología para evidencia: Fotos georreferenciadas, registros temporales y mediciones instrumentales para defensa técnico‑legal.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=2362" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:39:22)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Parámetros LMP y diferencias sectoriales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">LMP aplicables y interpretación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">LMP minero-metalúrgicos (DS 010-2010) y criterios de muestreo: Valores deben cumplirse "en cualquier momento" y en promedio anual; no limitarse a quedar en el umbral. Ejemplos: pH entre 6 y 9; sólidos en suspensión ≤50 mg/L en cualquier momento y promedio anual 25 mg/L; aceites y grasas 20 mg/L.</div>
+                  <div class="content-text">Importancia de diseñar plantas según LMP: Parámetros como sólidos guían diseño de sedimentadores, filtros prensa, floculación y filtrado.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=3600" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:00:00)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">LMP por sectores: pesca, hidrocarburos, industria y alcantarillado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Pesca: Aceites y grasas LMP 350 mg/L, sólidos en suspensión máximo 700 mg/L, pH 5–9; normativa de 2018 no exige DBO/DQO en algunos casos.</div>
+                  <div class="content-text">Hidrocarburos (DS 037-2008): TPH máximo 20 mg/L en cualquier momento; cloruros 500 mg/L para ríos/lagos/embalses, 2000 mg/L para estuarios; incluyó fenoles, sulfuros, DBO/DQO, cloro residual, nitrógeno amoniacal.</div>
+                  <div class="content-text">Industria (cemento, cerveza, papel, curtiembre): Énfasis en DBO/DQO en cerveza y papel; curtiembre con límite para cromo total y consideraciones sobre nitrógeno amoniacal.</div>
+                  <div class="content-text">Alcantarillado y proyectos nuevos: Mayor tolerancia en DBO/DQO y sólidos para alcantarillado; proyectos nuevos pueden tener requisitos más estrictos en aguas superficiales (p. ej. sólidos 30 mg/L para nuevos proyectos en ciertos casos).</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=3730" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:02:10)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Casos y balances aplicados</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Ejemplo de balance operativo y disposición</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Balance hidromaterial de caso real: Entrada de 108 m3/h aguas ácidas, adición de 8 m3/h de lechada de cal, salida ~116 m3/h a poza de sedimentación y, tras tratamiento, vertimiento ~14–15 m3/h que cumple LMP 010-2010; resto va a lodos o recuperación.</div>
+                  <div class="content-text">Disposición y reutilización: Parte del líquido puede recuperarse y recircularse a planta; lodos (~80% del sólido según balance) usualmente dispuestos en tajos o pads por costo y ubicación. En minas en cierre se prioriza reducción de costos: pozas en lugar de sedimentadores tecnificados; wetland como etapa final para refinamiento biológico.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=4601" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:16:41)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Consideraciones de escala y economía</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Volúmenes mineros y elección tecnológica: Minas a tajo abierto manejan grandes volúmenes; soluciones costosas (ósmosis, grandes sedimentadores) se aplican cuando hay recursos. En minas en cierre o remotas se prefieren soluciones menos capital-intensivas aunque menos eficientes: pozas, wetland, disposición in situ de lodos.</div>
+                  <div class="content-text">Uso del efluente tratado: Reúso en riego con requisitos menos estrictos, recirculación a planta con restricciones técnicas, vertimiento cuando cumple LMP.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=4142" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:09:02)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Escala en grandes operaciones y decisiones tecnológicas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Diferencias por tamaño de operación: Minas pequeñas (ej. 1,000 t/d) versus grandes (Yanacocha 20,000–30,000 t/d) presentan problemas y soluciones diferentes. En operaciones grandes, inversiones en ósmosis inversa y otras tecnologías caras pueden justificarse por escala y valor del mineral.</div>
+                  <div class="content-text">Manejo de permeado y concentrado: Permeado puede almacenarse, clorarse y enviarse a poza de amortiguación antes de vertimiento. Concentrado (rechazo) puede retornarse a circuitos como la solución barren para recirculación o drenaje según composición.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=7206" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:00:06)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Temas transversales y estratégicos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Gestión integrada del recurso hídrico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Enfoque integral de agua: calidad, cantidad, oportunidad y cultura del agua: Coordinación entre sectores productivos y autoridades locales del agua.</div>
+                  <div class="content-text">Consideración del cambio climático: Necesidad de medidas resilientes ante sequías y excesos hídricos en distintas zonas.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=2847" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:47:27)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Organización institucional y cuencas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Estructura de ANA y autoridades locales del agua: 159 cuencas administradas; autoridades locales por cuenca. Diferencias por cuencas transfronterizas y regionalidades.</div>
+                  <div class="content-text">Usos productivos del agua: Derechos de uso para minería, acuicultura, energía, pesca, agricultura; autorización por ANA necesaria.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=2847" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:47:27)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Cierre: enfoque práctico para la industria</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Principios finales para emisores industriales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cumplir LMP específicos del sector y ECA en cuerpos receptores: Obtener y mantener autorizaciones, medir caudales, registrar evidencias.</div>
+                  <div class="content-text">Diseñar sistemas de tratamiento por operaciones unitarias: Modularidad y combinación de procesos en función del tipo de efluente y metas regulatorias.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=3596" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:59:56)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Preparación ante fiscalización</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Equipo de defensa técnico‑legal: Coordinación entre ingeniero ambiental y abogado para procedimientos administrativos.</div>
+                  <div class="content-text">Documentación y gestión proactiva: Mantener permisos actualizados, registros de monitoreo y sistema de gestión ambiental activo.</div>
+                  <a href="https://www.youtube.com/watch?v=kGiuX0lgiS0&start=3596" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:59:56)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+        <span style="display: block; font-weight: bold">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+        <span style="display: block; font-style: italic">Material exclusivo para estudiantes de EDUMIN</span>
+        <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block">https://www.edumin.pe/</a>
+      </p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN AMBIENTAL PARA EL SECTOR MINERO E INDUSTRIAL".toUpperCase();
+      const TITULO_CLASE = "CLASE 11: GESTIÓN SOSTENIBLE DEL AGUA Y CONTROL DE EFLUENTES - 2DA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

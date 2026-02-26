@@ -1,0 +1,1560 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+      /* Estilos de balanceo de texto */
+      .header-content-box,
+      .header-compact-title,
+      .footer,
+      .section-title,
+      .subsection-title {
+        text-wrap: balance;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+            <h1>
+              <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+              <strong id="tituloDiplomado" style="display: block"></strong>
+            </h1>
+            <p id="tituloPrincipal"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción y presentación del curso</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación del docente y alcance del módulo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Perfil profesional del profesor Raúl Jacinto Herrera: Ingeniero con experiencia en ingeniería química y gestión ambiental en gobiernos locales y sector privado. Docencia universitaria, formación doctoral en ingeniería ambiental y roles en OEFA, MINAM y empresas privadas.</div>
+                  <div class="content-text">Objetivo del módulo: Enfoque en residuos sólidos para minería e industria (residuos no municipales). Relación entre residuos municipales y no municipales para entender responsabilidades y terminología correcta.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=413" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:06:53)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Metodología y aplicaciones profesionales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Estructura de la enseñanza: Dos presentaciones: residuos sólidos municipales (contexto) y residuos no municipales (aplicación). Revisión de legislación, responsabilidades y PMMRS como instrumento clave.</div>
+                  <div class="content-text">Aplicaciones profesionales: Validez del conocimiento para consultoría, elaboración de instrumentos de gestión ambiental y trabajo en OEFA o MINAM. Ejercicios prácticos y ejemplos de planes, errores típicos y recomendaciones para ser expeditivos en trámites.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=541" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:09:01)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Conceptos básicos y marco legal</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Definición, relevancia y alcance</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Gestión integral de residuos sólidos: Desde generación hasta disposición final, con responsabilidad transversal del generador. Contribución al bienestar, salud y al cambio climático (ej. emisiones por entierro de orgánicos: CH4 y CO2).</div>
+                  <div class="content-text">Clasificaciones relevantes: RSM (municipales), RSNM (no municipales), RSCD (construcción), residuos peligrosos, valorizables, materiales de descarte. En proyectos mineros e industriales los residuos asimilables a municipales deben denominarse “similar al municipal” o “asimilable”, nunca “municipal”.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=1200" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Normativa y instrumentos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Marco legal principal: Decreto Legislativo 1278 y Decreto Supremo 014-2017-MINAM (reglamento), modificados por normas posteriores (ej. 3-22-12, DS 001-2022-MINAM) y resoluciones recientes (ej. RM 089-2023).</div>
+                  <div class="content-text">Instrumento para no municipales: Plan de Minimización y Manejo de Residuos Sólidos (PMMRS) como contenido mínimo obligatorio para proyectos de inversión y actividades en curso. Contenido mínimo: presentación, objetivo, alcance, identificación de fuentes, características, estimación de masa/volumen/unidades, estrategias de prevención/minimización, material de descarte, medidas ante emergencias, indicadores, cronograma, presupuesto y responsables. Importancia de respetar terminología y requisitos legales para evitar observaciones en SENACE, OEFA u otras autoridades.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=1444" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:24:04)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Principios, responsabilidades y actores</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Principios y orden de prioridades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Jerarquía de manejo de residuos: Prevención/minimización como prioridad. Valorización como segunda prioridad (material, energética, biológica). Disposición final como último recurso.</div>
+                  <div class="content-text">Principios complementarios: Economía circular, responsabilidad extendida del productor (REP) y protección de salud y ambiente. Minimizar emisiones climáticas evitando enterramiento de orgánicos (promover compostaje, biodigestión, coprocesamiento).</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=1674" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:27:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Competencias y fiscalización</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Autoridades competentes: MINAM como ente rector; ministerios sectoriales (p. ej. MINEM) según competencia. Gobiernos regionales y locales con funciones delegadas en gestión municipal y aprobación de ciertos instrumentos.</div>
+                  <div class="content-text">Órganos fiscalizadores: OEFA fiscaliza titulares de proyectos de inversión (mediana y gran minería, hidrocarburos, electricidad, industria). Gobiernos regionales y locales supervisan aspectos municipales según competencias. Revisión basada en la normativa más reciente; posibilidad de solicitar opinión técnica a la Dirección de Contaminación y Sustancias Químicas del MINAM.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=1702" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:28:22)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Gestión práctica de residuos no municipales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Generación, segregación y responsabilidades del generador</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Alcance de la responsabilidad: Generador no municipal responsable desde la generación hasta la disposición final. Evidencia exigible: manifiesto de residuos sólidos, certificado de disposición final, boleta de relleno sanitario si aplica, registros internos de generación.</div>
+                  <div class="content-text">Segregación y almacenamiento: Separación en la fuente y almacenamiento conforme a disposiciones técnicas. Acondicionamiento dentro del proyecto solo si está contemplado en el instrumento ambiental; si no, subcontratar operador autorizado mientras se actualiza el instrumento. Segregación en la fuente conforme a la norma técnica peruana NTP 900.58:2019 y uso de siete contenedores (azul, blanco, amarillo, marrón, plomo, rojo y negro) para papel/cartón, plástico, metal, orgánicos, vidrio, peligrosos y no aprovechables.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=2004" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:33:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Estimación, inventario y etapas del proyecto</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Estimación y balance de residuos: Proyección por etapa: planificación, construcción, operación y cierre. Estimaciones basadas en descripción del proyecto y procesos (capacidad planta, insumos usados, número de personas en campamentos). Unidades de estimación: masa, volumen o unidades por etapa y actividad; considerar peso específico para relacionar volumen y masa. Caracterización operativa: uso de densidades y frecuencia de recolección; referencia práctica: 600–700 g/pers/día para generación per cápita en campamentos.</div>
+                  <div class="content-text">Inventario de fuentes: Identificar procesos y fuentes: campamentos (residuos asimilables a municipales), talleres (aceites, filtros), plantas de beneficio (bolsas de reactivos), chancado (PM10), fundición (escoria). Registrar internamente generación: Excel, base de datos o cuaderno; documento fiscalizable para auditorías y fiscalización.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=4094" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:08:14)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Infraestructuras y tratamientos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tipos de infraestructuras de residuos sólidos: Disposición final: relleno sanitario, relleno de seguridad, relleno mixto, escombrera. Valorización: plantas de compostaje, plantas de transferencia, plantas de tratamiento (incineración de medicamentos, pirólisis, coprocesamiento).</div>
+                  <div class="content-text">Ubicación y condiciones: Plantas de valorización dentro del área del proyecto solo si están incluidas en el EIA o instrumento ambiental. Subcontratación temporal de operadores externos cuando no estén previstas infraestructuras internas.</div>
+                  <div class="content-text">Tratamientos y ejemplos: Compostaje para residuos sólidos orgánicos (reduce CH4/CO2 y produce mejorador de suelos). Recuperación de aceites (recuperadores externos para biodiesel), coprocesamiento de neumáticos en cementeras, generación de energía por biodegradación o pirólisis.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=2369" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:39:29)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.4</span>
+                  <span class="subsection-title">Material de descarte y valorización</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Concepto y manejo del material de descarte: Material que sale de una actividad y se dirige a otra sin considerarse residuo sólido; reduce la cantidad de residuos sólidos cuando se valida su uso. Ejemplos: recortes con uso directo (cama para avicultura), parihuelas de madera para biochar o carbón.</div>
+                  <div class="content-text">Implicaciones para proyectos: Debe describirse aprovechamiento y proyecciones en el PMMRS; si la decisión surge después, se requiere modificar el instrumento ambiental (informe técnico o actualización de EIA según impacto). Evaluar viabilidad técnica, económica y ambiental antes de clasificar material como descarte.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=2504" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:41:44)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.5</span>
+                  <span class="subsection-title">Residuos peligrosos y envases</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Identificación y carácter de peligrosidad: Envases de sustancias peligrosas considerados residuos peligrosos salvo eliminación de características peligrosas. Anexos 3 y 5 del reglamento y Convenio de Basilea como referencia para clasificación.</div>
+                  <div class="content-text">Restricciones y manejo de envases: Envases valorizados o retornables pueden dejar de ser residuos si existe un programa de retorno y condiciones de reutilización. Envases tratados no pueden almacenarse para alimentos o productos agrícolas; preferible triturar o disponer según normativa. Recomendación: ante duda sobre peligrosidad, pecar por exceso y considerarlo peligroso; solicitar opinión técnica si es necesario.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=3090" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:51:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.6</span>
+                  <span class="subsection-title">Recolección, transporte y operadores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Recolección y transporte: Contratar empresas operadoras autorizadas para transporte y disposición cuando no se cuente con infraestructura propia. Contrato y boletas/manifestaciones deben estar en registros del titular. Estas empresas figuran en el registro autorizativo del MINAM; verificar que estén actualizadas antes de contratar.</div>
+                  <div class="content-text">Roles: consultor, operador y fiscalización: Consultor diseña el PMMRS; operador ejecuta la gestión; OEFA y autoridades fiscalizan y sancionan incumplimientos. Objetivo operativo: cero sanciones / cero no conformidades (ISO 14001).</div>
+                  <div class="content-text">Asociaciones y valorización: Disposición final de residuos valorizables puede realizarse mediante asociaciones con recicladores cuando sea viable. Vehículos de recolección deben ser autorizados y rotulados; conservar evidencia contractual y de transporte.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=4421" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:13:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.7</span>
+                  <span class="subsection-title">Valoración de riesgos y recomendaciones operativas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Evaluación práctica para titulares: Preferible subcontratar operadores y transportar residuos a instalaciones autorizadas si acondicionamiento no está en el instrumento ambiental. Gestión de riesgos y cumplimiento ISO orientados a eliminar posibilidad de sanciones por actividades no autorizadas.</div>
+                  <div class="content-text">Consideraciones para consultoría y proyectos: Incluir en EIA/PMMRS cualquier acondicionamiento, segregación o valorización que se pretenda realizar dentro del proyecto. Regularizar usos y actividades complementarias en el instrumento ambiental correspondiente para evitar observaciones y retrasos.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=3365" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:56:05)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Casos prácticos, errores comunes y preparación de PMMRS</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Estructura y contenido mínimo del PMMRS</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Índice y elementos clave: Presentación, objetivo, alcance, identificación de fuentes, características, estimación, estrategias de minimización, material de descarte, medidas ante emergencias, indicadores, cronograma, presupuesto y responsables. Distinción obligatoria entre residuos no municipales puros y no municipales asimilables a municipales.</div>
+                  <div class="content-text">Aplicabilidad: Se aplica a titulares de proyectos o actividades en curso según términos de referencia y contenido mínimo exigido por la autoridad sectorial.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=4621" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:17:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Errores típicos y observaciones en revisiones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Terminología inadecuada: Uso incorrecto de "residuos municipales" en proyectos provoca observaciones y retrasos en SENACE; usar siempre "similar al municipal" o "asimilable".</div>
+                  <div class="content-text">Falta de registros y documentación: Ausencia de registro interno de generación es fiscalizable y puede conducir a sanciones; mantener estadística de generación por etapa.</div>
+                  <div class="content-text">Omisiones en la descripción del proyecto: No vincular procesos y consumo de insumos al inventario de residuos lleva a estimaciones deficientes; usar descripción del proyecto para el balance de residuos.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=5021" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:23:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Errores operativos frecuentes y lecciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Malas prácticas observadas en auditorías: Almacenamiento al aire libre de sustancias peligrosas (ej. cajas de cianuro) sin techo ni impermeabilización. Mezcla peligrosa de materiales reciclables (cartones) con residuos peligrosos, exponiendo a recicladores y personal.</div>
+                  <div class="content-text">Consecuencias y enfoque de riesgo: OEFA sanciona por riesgo potencial de contaminación o exposición, no sólo por daño materializado. Recomendación: implementar techado, suelo de concreto impermeable, contención perimetral y separar incompatibles; no sobrellenar contenedores ni almacenar más allá del nivel de tapa.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=8071" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:14:31)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Indicadores, emergencia y cierre administrativo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Indicadores y reportes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Indicadores claves para seguimiento del PMMRS: toneladas gestionadas, porcentaje valorizado, cumplimiento de cronogramas, número de no conformidades.</div>
+                  <div class="content-text">Reportes de emergencias y medidas de atención según normativa y lineamientos de OEFA.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=4903" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:21:43)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Cierre, funciones y responsabilidades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Roles y responsables: Titular como responsable final; funciones delegadas al ingeniero o supervisor de gestión ambiental. Registro interno obligatorio y disponibilidad para fiscalización.</div>
+                  <div class="content-text">Presupuesto y cronograma: Incluir estimaciones presupuestarias para manejo, transporte y disposición; cronograma por etapa del proyecto.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=4933" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:22:13)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Buenas prácticas operativas y recomendaciones finales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Buenas prácticas y metas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Objetivo operativo: Buscar cero sanciones y cero no conformidades mediante cumplimiento normativo, registros adecuados y diseño correcto del PMMRS.</div>
+                  <div class="content-text">Recomendaciones prácticas: No usar terminología municipal en proyectos no municipales; documentar todo en PMMRS; subcontratar operadores autorizados cuando sea necesario; solicitar opiniones técnicas en casos de duda sobre peligrosidad.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=6226" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:43:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Resumen de acciones prioritarias</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Identificar procesos y fuentes en la descripción del proyecto; estimar generación por etapa; clasificar residuos correctamente; diseñar estrategias de minimización técnicas y operativas; mantener registros internos fiscalizables.</div>
+                  <div class="content-text">Incorporar material de descarte aprobado en el instrumento ambiental cuando tenga uso permanente; valorar opciones de valorización (compostaje, coprocesamiento, recuperación de aceites) con evaluación técnica y económica.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=6410" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:46:50)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Estrategias de prevención, minimización y mejora continua</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Estrategias de prevención y diseño operativo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Medidas de minimización por ingeniería: Reducción en origen: elección de envases (envases mayores manipulables), diseño de procesos con menor uso de reactivos. Reutilización y retornabilidad de envases cuando el proveedor tenga programa; ecodiseño de insumos. Ajuste de parámetros de proceso para reducir consumo de reactivos y generación de residuos.</div>
+                  <div class="content-text">Integración con áreas productivas: Coordinación con producción y salud ocupacional para definir límites de manejo manual y uso de montacargas o tanques. Evaluación de factibilidad técnica y operativa antes de implementar cambios.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=6693" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:51:33)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Innovación y herramientas para optimización</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Fuentes y tecnologías: Uso de internet, investigación y herramientas (incluso IA) para identificar oportunidades de reciclaje, coprocesamiento o nuevos aprovechamientos. Estudios de caso y ejemplos sectoriales (ej. planta de compostaje en Saudar por población flotante).</div>
+                  <div class="content-text">Mejora continua: Aplicación de principios ISO 14001: seguimiento, indicadores, registros y acciones correctivas para reducir no conformidades y sanciones. Pecar por exceso en estimaciones y clasificación cuando haya incertidumbre; revisar y ajustar según registros operativos.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=6959" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:55:59)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Régimen especial y bienes priorizados</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Bienes priorizados, RAE y neumáticos fuera de uso</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Definición y alcance del régimen especial: RAE: bienes de uso masivo con reglamentación especial; incluye neumáticos fuera de uso (NFU). Ley 3.22.12 ha reforzado la función rectora del MINAM sobre estos bienes priorizados.</div>
+                  <div class="content-text">Inventario y categorización: NFU clasificados por tamaño de aro en dos categorías; RAE hasta 11 categorías según tipo de bien. Las empresas deben hacer inventario y estimado de bienes priorizados que generarán disposición o valorización.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=7201" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Gestión operativa y recomendación práctica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Manejo operativo de RAE y NFU: Recomendación general: contratar empresa operadora autorizada para la recolección y disposición de RAE y NFU. RAE puede requerir planta de valorización o tratamiento específico; la fiscalización de RAE y NFU es realizada por OEFA.</div>
+                  <div class="content-text">Simplificación de gestión: En muchos casos no es necesario infraestructura propia si se contrata operador autorizado; mantener registros y manifiestos del traslado y disposición.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=7317" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:01:57)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Operatividad de almacenamiento, contención y seguridad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Dimensionamiento, frecuencia y contenedores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Dimensionamiento práctico: Dimensionar contenedores en función de generación, densidad y frecuencia de recolección; registro de llenado como herramienta operativa. Valor mínimo sugerido: cilindro de 200 litros; ajustar número y baterías paralelas según tasa de llenado.</div>
+                  <div class="content-text">Uso de los siete contenedores y criterio precautorio: Mantener los siete contenedores de la NTP 900.58:2019 aunque algunos estén poco usados; coste de contenedor menor que riesgo de sanción. Evitar eliminar contenedores por baja generación; preferir exceso precautorio para cumplimiento fiscal.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=7533" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:33)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Infraestructura y medidas de contención</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Requerimientos básicos de almacenamiento: Suelo de concreto impermeable, techo protector y contención perimetral (bordillo de 20–30 cm) para evitar filtraciones y pérdidas por lluvia. Área debe permitir contención de derrames y facilitar procedimientos de recolección y tratamiento de líquidos.</div>
+                  <div class="content-text">Procedimientos y plan de contingencia: Definir protocolos de contención, recolección, equipos de seguridad y tratamiento de residuos líquidos; registrar acciones y responsables. Considerar incompatibilidades entre residuos y aplicar criterios de separación según reactivos y productos.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=7966" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:12:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Cierre de sesión y seguimientos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Mensajes administrativos: Envío de enlace de la grabación y asistencia por el grupo antes de las 22:00; comunicaciones sobre calendario de clases y posibles cambios por feriados. Atención a observaciones sobre materiales de las diapositivas y actualización de documentos si corresponde.</div>
+                  <div class="content-text">Próximos temas y seguimiento docente: Próxima clase: ampliación de RAE, ejemplos de manejo de residuos peligrosos, casos de PMMRS aprobados por SENACE y plantillas prácticas para estimación y operación.</div>
+                  <a href="https://www.youtube.com/watch?v=66xTMyiJ0q8&start=8507" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:21:47)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+        <span style="display: block; font-weight: bold">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+        <span style="display: block; font-style: italic">Material exclusivo para estudiantes de EDUMIN</span>
+        <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block">https://www.edumin.pe/</a>
+      </p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN AMBIENTAL PARA EL SECTOR MINERO E INDUSTRIAL".toUpperCase();
+      const TITULO_CLASE = "CLASE 08: MANEJO INTEGRAL DE RESIDUOS SÓLIDOS Y RESIDUOS PELIGROSOS - 1RA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>
